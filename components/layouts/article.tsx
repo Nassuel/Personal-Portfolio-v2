@@ -1,40 +1,25 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
 import Head from "next/head";
-
-const variants = {
-    hidden: { opacity: 0, x: 0, y: 20 },
-    enter: { opacity: 1, x: 0, y: 0 },
-    exit: { opacity: 0, x: -0, y: 20 }
-};
 
 interface LayoutProps {
     children: ReactNode;
     title?: string;
 }
 
-const Layout = ({ children, title }: LayoutProps) => {
-    const t = `${title} - NNVC`;
-    return (
-        <motion.article
-            initial="hidden"
-            animate="enter"
-            exit="exit"
-            variants={variants}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            style={{ position: "relative", marginTop: "2rem" }}
-        >
-            <>
-                {title && (
-                    <Head>
-                        <title>{t}</title>
-                        <meta property="og:title" content={t} key="og:title" />
-                    </Head>
-                )}
-                {children}
-            </>
-        </motion.article>
-    );
-};
+const Layout = ({ children, title }: LayoutProps) => (
+    <article>
+        {title && (
+            <Head>
+                <title>{`${title} - Nassuel Valera Cuevas`}</title>
+                <meta
+                    property="og:title"
+                    content={`${title} - Nassuel Valera Cuevas`}
+                    key="og:title"
+                />
+            </Head>
+        )}
+        {children}
+    </article>
+);
 
 export default Layout;

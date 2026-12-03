@@ -10,10 +10,8 @@ vi.mock("next/font/google", () => {
         style: { fontFamily: `'${family}', '${family} Fallback'` }
     });
     return {
-        Fraunces: font("Fraunces"),
-        Newsreader: font("Newsreader"),
-        JetBrains_Mono: font("JetBrains Mono"),
-        Babylonica: font("Babylonica")
+        IBM_Plex_Sans: font("IBM Plex Sans"),
+        IBM_Plex_Mono: font("IBM Plex Mono")
     };
 });
 

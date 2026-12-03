@@ -1,7 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { AppProps } from "next/app";
 import { isValidElement, type ReactElement } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Website from "@/pages/_app";
 import Document from "@/pages/_document";
 import ArticleLayout from "@/components/layouts/article";
@@ -19,12 +19,6 @@ const appProps = (Component: AppProps["Component"], route: string) =>
         router: { route, asPath: route }
     }) as unknown as AppProps;
 
-afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-    vi.resetModules();
-});
-
 describe("Website (_app)", () => {
     it("wraps the page in the theme, fonts, site layout and analytics", () => {
         const { container } = render(
@@ -32,31 +26,18 @@ describe("Website (_app)", () => {
         );
         expect(document.documentElement).toHaveClass("dark");
         expect(container.querySelector("style")?.textContent).toContain(
-            "--font-fraunces"
+            "--font-plex-sans"
         );
         expect(screen.getByRole("navigation")).toBeInTheDocument();
         expect(screen.getByText("first page")).toBeInTheDocument();
         expect(screen.getByTestId("analytics")).toBeInTheDocument();
     });
 
-    it("takes over scroll restoration in the browser", () => {
-        expect(window.history.scrollRestoration).toBe("manual");
-    });
-
-    it("leaves history alone when rendered on the server", async () => {
-        vi.stubGlobal("window", undefined);
-        await expect(import("@/pages/_app")).resolves.toHaveProperty("default");
-    });
-
-    it("scrolls to the top once the old page has left", async () => {
-        const scrollTo = vi.fn();
-        window.scrollTo = scrollTo;
+    it("swaps pages at once, without waiting for an exit animation", () => {
         const { rerender } = render(<Website {...appProps(First, "/")} />);
         rerender(<Website {...appProps(Second, "/tools")} />);
-        await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ top: 0 }), {
-            timeout: 3000
-        });
-        expect(await screen.findByText("second page")).toBeInTheDocument();
+        expect(screen.queryByText("first page")).toBeNull();
+        expect(screen.getByText("second page")).toBeInTheDocument();
     });
 });
 

@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import CarFigure from "@/components/home/car-figure";
-import Hero from "@/components/home/hero";
 import SocialList from "@/components/home/social-list";
 import TimelineList from "@/components/home/timeline-list";
+import { socials } from "@/lib/data";
 import { socialLinks } from "@/lib/home/socials";
 
 vi.mock("@/components/model-viewer", () => ({
@@ -11,24 +11,6 @@ vi.mock("@/components/model-viewer", () => ({
         <div data-testid="viewer" data-src={src} aria-label={alt} />
     )
 }));
-
-describe("Hero", () => {
-    it("names the site's owner and roles", () => {
-        render(<Hero />);
-        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-            "NassuelValeraCuevas"
-        );
-        // The DOM keeps "Audio Engineer" on one line with a no-break space; queries see a plain space.
-        for (const role of [
-            "Developer",
-            "Musician",
-            "Audio Engineer",
-            "Photographer"
-        ]) {
-            expect(screen.getByText(role)).toBeInTheDocument();
-        }
-    });
-});
 
 describe("CarFigure", () => {
     it("shows the poster until the 3D viewer arrives, then hands it the model", async () => {
@@ -43,7 +25,7 @@ describe("CarFigure", () => {
     it("credits the model's author under its licence", () => {
         render(<CarFigure />);
         expect(
-            screen.getByText(/Fig\. 1 — Koenigsegg One:1/)
+            screen.getByText(/Koenigsegg One:1, drag to turn/)
         ).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "zjafar889" })).toHaveAttribute(
             "href",
@@ -56,11 +38,33 @@ describe("CarFigure", () => {
     });
 });
 
+describe("CarFigure readouts", () => {
+    it("lists the model's measurements", () => {
+        render(<CarFigure />);
+        const readouts = Object.fromEntries(
+            screen
+                .getAllByRole("term")
+                .map(term => [
+                    term.textContent,
+                    term.nextElementSibling?.textContent
+                ])
+        );
+        expect(readouts).toEqual({
+            Triangles: "495,484",
+            Vertices: "605,783",
+            Meshes: "54",
+            Materials: "19",
+            "File size": "4.4 MB",
+            Paint: "#007BA7"
+        });
+    });
+});
+
 describe("SocialList", () => {
     it("opens profiles in a new tab and says so", () => {
         render(<SocialList links={socialLinks} />);
         const github = screen.getByRole("link", {
-            name: /@Nassuel \(opens in a new tab\)/
+            name: "GitHub, @Nassuel (opens in a new tab)"
         });
         expect(github).toHaveAttribute("target", "_blank");
         expect(github).toHaveAttribute("rel", "noopener noreferrer");
@@ -68,7 +72,7 @@ describe("SocialList", () => {
 
     it("keeps email in the same tab", () => {
         render(<SocialList links={socialLinks} />);
-        const email = screen.getByRole("link", { name: "Email me!" });
+        const email = screen.getByRole("link", { name: socials.email });
         expect(email.getAttribute("href")).toMatch(/^mailto:/);
         expect(email).not.toHaveAttribute("target");
     });

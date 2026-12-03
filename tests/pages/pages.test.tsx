@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import NotFound from "@/pages/404";
 import About from "@/pages/about";
@@ -17,26 +17,39 @@ const headings = (level: number) =>
     screen.getAllByRole("heading", { level }).map(h => h.textContent);
 
 describe("Home", () => {
-    it("reads as the almanac: hero, the car figure, then bio, volunteering and links", async () => {
+    it("leads with the name and the car, then the data sections", async () => {
         render(<Home />);
-        expect(headings(1)).toEqual(["NassuelValeraCuevas"]);
-        expect(headings(2)).toEqual(["Bio", "Volunteering", "On the web"]);
+        expect(headings(1)).toEqual(["Nassuel Valera Cuevas"]);
+        expect(headings(2)).toEqual([
+            "Work and education",
+            "Volunteering",
+            "Tools",
+            "Contact"
+        ]);
         expect(await screen.findByTestId("viewer")).toBeInTheDocument();
-        expect(screen.getByText("— end of volume —")).toBeInTheDocument();
+    });
+
+    it("lists the chord converter alongside the other sections", () => {
+        render(<Home />);
+        expect(
+            screen.getByRole("link", { name: "Chord converter" })
+        ).toHaveAttribute("href", "/tools/chord-converter");
     });
 });
 
 describe("About", () => {
     it("lists every role, degree and certification from the data", () => {
         render(<About />);
-        expect(document.title).toBe("About - NNVC");
+        expect(document.title).toBe("About - Nassuel Valera Cuevas");
         expect(headings(2)).toEqual([
-            "Work Experience",
+            "Work experience",
             "Education",
             "Certifications"
         ]);
         for (const { title } of experiencesData)
-            expect(screen.getAllByText(title).length).toBeGreaterThan(0);
+            expect(
+                screen.getAllByText(title, { exact: false }).length
+            ).toBeGreaterThan(0);
         for (const { school } of educationData) {
             expect(
                 screen.getAllByRole("link", { name: school }).length
@@ -61,20 +74,21 @@ describe("About", () => {
 describe("project pages", () => {
     it("shows client work on Freelancing", () => {
         render(<Freelancing />);
-        expect(document.title).toBe("Freelancing - NNVC");
+        expect(document.title).toBe("Freelancing - Nassuel Valera Cuevas");
         expect(headings(1)).toEqual(["Freelancing"]);
         const freelance = projects.filter(
             project => project.category === "freelance"
         );
-        expect(screen.getAllByRole("img", { name: / preview$/ })).toHaveLength(
-            freelance.length
-        );
+        for (const { title } of freelance)
+            expect(screen.getByText(title)).toBeInTheDocument();
     });
 
     it("shows academic and personal work on Personal Projects", () => {
         render(<PersonalProjects />);
-        expect(document.title).toBe("Personal Projects - NNVC");
-        expect(headings(2)).toEqual(["Academic Work", "Personal"]);
+        expect(document.title).toBe(
+            "Personal projects - Nassuel Valera Cuevas"
+        );
+        expect(headings(2)).toEqual(["Academic work", "Personal"]);
     });
 });
 
@@ -83,7 +97,7 @@ describe("Tools", () => {
         render(<Tools />);
         expect(headings(1)).toEqual(["Tools"]);
         expect(
-            screen.getByRole("link", { name: "Chord Converter" })
+            screen.getByRole("link", { name: "Chord converter" })
         ).toBeInTheDocument();
     });
 });
@@ -91,9 +105,10 @@ describe("Tools", () => {
 describe("NotFound", () => {
     it("says so and offers a way home", () => {
         render(<NotFound />);
-        expect(headings(1)).toEqual(["Not found"]);
-        const home = screen.getByRole("button", { name: "Return to home" });
-        expect(home).toHaveAttribute("href", "/");
-        expect(within(home).getByText("Return to home")).toBeInTheDocument();
+        expect(headings(1)).toEqual(["Page not found"]);
+        expect(screen.getByRole("link", { name: "home page" })).toHaveAttribute(
+            "href",
+            "/"
+        );
     });
 });

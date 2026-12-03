@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import TextLink from "@/components/text-link";
+import { modelSpec } from "@/lib/home/model-spec";
 import poster from "@/public/images/home/koenigsegg-poster.png";
 
 const alt =
@@ -16,29 +17,62 @@ const ModelViewer = dynamic(() => import("@/components/model-viewer"), {
             placeholder="blur"
             fill
             priority
-            sizes="(min-width: 896px) 832px, 100vw"
+            sizes="(min-width: 1024px) 960px, 100vw"
             className="object-contain"
         />
     )
 });
 
+const number = new Intl.NumberFormat("en-US");
+
+const readouts = [
+    { label: "Triangles", value: number.format(modelSpec.triangles) },
+    { label: "Vertices", value: number.format(modelSpec.vertices) },
+    { label: "Meshes", value: number.format(modelSpec.meshes) },
+    { label: "Materials", value: number.format(modelSpec.materials) },
+    {
+        label: "File size",
+        value: `${(modelSpec.bytes / 1024 ** 2).toFixed(1)} MB`
+    },
+    { label: "Paint", value: modelSpec.paint, swatch: modelSpec.paint }
+];
+
 const CarFigure = () => (
-    <figure className="my-6">
-        <div className="relative aspect-[2/1] w-full">
+    <figure className="my-10">
+        <div className="relative aspect-[3/2] w-full border border-border bg-card md:aspect-[2/1]">
             <ModelViewer src="/koenigsegg-one.glb" poster={poster} alt={alt} />
         </div>
-        <figcaption className="marginalia mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-dashed border-rule/40 pt-2">
-            <span>Fig. 1 — Koenigsegg One:1 · drag to turn</span>
-            <span className="normal-case">
-                Model by{" "}
-                <TextLink href="https://sketchfab.com/3d-models/koenigsegg-one1-9ed5d043a4194fb9a24cbaa27282d78f">
-                    zjafar889
-                </TextLink>{" "}
-                ·{" "}
-                <TextLink href="https://creativecommons.org/licenses/by/4.0/">
-                    CC BY 4.0
-                </TextLink>
-            </span>
+        <dl className="grid grid-cols-2 border-x border-b border-border sm:grid-cols-3 lg:grid-cols-6">
+            {readouts.map(({ label, value, swatch }) => (
+                <div
+                    key={label}
+                    className="border-t border-border px-3 py-2.5 lg:border-t-0 lg:not-first:border-l"
+                >
+                    <dt className="text-sm text-muted-foreground">{label}</dt>
+                    <dd className="data mt-0.5 flex items-center gap-2 text-[0.95rem]">
+                        {swatch && (
+                            <span
+                                aria-hidden
+                                className="size-3 border border-foreground/30"
+                                style={{ backgroundColor: swatch }}
+                            />
+                        )}
+                        {value}
+                    </dd>
+                </div>
+            ))}
+        </dl>
+        <figcaption className="mt-3 max-w-prose text-sm text-muted-foreground">
+            Koenigsegg One:1, drag to turn. The model is recoloured to cerulean
+            when it is built for the web. Model by{" "}
+            <TextLink href="https://sketchfab.com/3d-models/koenigsegg-one1-9ed5d043a4194fb9a24cbaa27282d78f">
+                zjafar889
+            </TextLink>
+            ,{" "}
+            <TextLink href="https://creativecommons.org/licenses/by/4.0/">
+                CC BY 4.0
+            </TextLink>
+            .
         </figcaption>
     </figure>
 );

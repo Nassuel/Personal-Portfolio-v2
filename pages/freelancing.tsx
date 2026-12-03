@@ -1,14 +1,12 @@
-import PageHeader from "@/components/editorial/page-header";
+import { PageTitle } from "@/components/headings";
 import Layout from "@/components/layouts/article";
-import ProjectGallery from "@/components/projects/project-gallery";
+import ProjectList from "@/components/projects/project-list";
 import { projects } from "@/lib/projects/data";
 
 const Freelancing = () => (
     <Layout title="Freelancing">
-        <div className="py-10">
-            <PageHeader numeral="II" label="Commissions" title="Freelancing" />
-            <ProjectGallery projects={projects} categories={["freelance"]} />
-        </div>
+        <PageTitle>Freelancing</PageTitle>
+        <ProjectList projects={projects} categories={["freelance"]} />
     </Layout>
 );
 

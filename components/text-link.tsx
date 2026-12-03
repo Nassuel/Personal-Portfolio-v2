@@ -9,9 +9,8 @@ interface TextLinkProps {
     className?: string;
 }
 
-/* An underline drawn as a background so it can thicken on hover. */
 const linkClassName =
-    "inline bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-bottom bg-no-repeat text-link no-underline transition-[background-size,color] duration-150 hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]";
+    "text-signal underline underline-offset-4 hover:decoration-2";
 
 const TextLink = ({ href, children, className }: TextLinkProps) =>
     isInternalHref(href) ? (

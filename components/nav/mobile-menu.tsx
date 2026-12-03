@@ -27,14 +27,19 @@ const MobileMenu = ({ items }: MobileMenuProps) => (
             <IoMenu />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
-            {items.map(({ href, menuLabel, icon: Icon }) => (
+            <DropdownMenuItem
+                render={<NextLink href="/" />}
+                className="cursor-pointer py-2 text-sm"
+            >
+                Home
+            </DropdownMenuItem>
+            {items.map(({ href, label }) => (
                 <DropdownMenuItem
                     key={href}
                     render={<NextLink href={href} />}
-                    className="cursor-pointer py-2 font-mono text-sm tracking-wide"
+                    className="cursor-pointer py-2 text-sm"
                 >
-                    <Icon />
-                    {menuLabel}
+                    {label}
                 </DropdownMenuItem>
             ))}
         </DropdownMenuContent>

@@ -3,16 +3,16 @@
  * chordLine is null when a lyric has no chord annotation above it.
  */
 export class ChordLyricBlock {
-  readonly chordLine: string | null
-  readonly lyricLine: string
+    readonly chordLine: string | null;
+    readonly lyricLine: string;
 
-  constructor(chordLine: string | null, lyricLine: string) {
-    this.chordLine = chordLine
-    this.lyricLine = lyricLine
-    Object.freeze(this)
-  }
+    constructor(chordLine: string | null, lyricLine: string) {
+        this.chordLine = chordLine;
+        this.lyricLine = lyricLine;
+        Object.freeze(this);
+    }
 
-  hasChords(): boolean {
-    return this.chordLine !== null
-  }
+    hasChords(): boolean {
+        return this.chordLine !== null;
+    }
 }
