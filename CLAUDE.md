@@ -42,7 +42,7 @@ Never put tests or other non-page modules in `pages/`; every file there becomes 
 
 ### Content
 
-- `lib/data.ts`: experiences, education, certifications, skills, socials
+- `lib/data.ts`: experiences, education, certifications, about blurb, socials
 - `lib/home/*`: home timeline entries and social links
 - `lib/projects/data.ts`: project cards; `lib/projects/catalog.ts` groups them and decides which links are safe
 - `lib/tools/data.ts`: tools listed on `/tools`

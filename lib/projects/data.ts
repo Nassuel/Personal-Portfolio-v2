@@ -72,7 +72,7 @@ export const projects: readonly Project[] = [
         slug: "gian-construction",
         title: "Gian Construction LLC",
         summary:
-            "A custom website for a construction company. Denotes its services and contact info.",
+            "A custom website for a construction company. Lists its services and contact info.",
         category: "freelance",
         thumbnail: gianConstruction,
         thumbnailFit: "cover",
