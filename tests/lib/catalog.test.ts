@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-    cardLayoutFor,
     categoryHeadings,
     groupProjects,
     projectHref
@@ -51,16 +50,6 @@ describe("groupProjects", () => {
         expect(
             groups.flatMap(group => group.projects.map(project => project.slug))
         ).toEqual(["f1"]);
-    });
-});
-
-describe("cardLayoutFor", () => {
-    it("shows a lone project wide", () => {
-        expect(cardLayoutFor(1)).toBe("wide");
-    });
-
-    it.each([0, 2, 5])("stacks a group of %i", count => {
-        expect(cardLayoutFor(count)).toBe("stacked");
     });
 });
 

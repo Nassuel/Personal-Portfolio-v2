@@ -1,10 +1,8 @@
-import { AboutSection, AboutYear } from "@/components/about";
-import PageHeader from "@/components/editorial/page-header";
-import SectionTitle from "@/components/editorial/section-title";
+import { PageTitle } from "@/components/headings";
 import Layout from "@/components/layouts/article";
-import { Paragraph, ParagraphClean } from "@/components/paragraph";
 import Section from "@/components/section";
 import TextLink from "@/components/text-link";
+import { TimelineEntry } from "@/components/timeline";
 import {
     aboutMe,
     certificationData,
@@ -14,53 +12,57 @@ import {
 
 const About = () => (
     <Layout title="About">
-        <div className="mx-auto max-w-[40rem] py-10">
-            <PageHeader numeral="I" label="Curriculum vitae" title="About" />
+        <PageTitle>About</PageTitle>
+        <p className="mb-8 max-w-prose">{aboutMe.paragraph1}</p>
 
-            <Section>
-                <Paragraph>{aboutMe.paragraph1}</Paragraph>
-            </Section>
-
-            <Section delay={0.05}>
-                <SectionTitle>Work Experience</SectionTitle>
-                {experiencesData.map(data => (
-                    <AboutSection key={`${data.title}-${data.date}`}>
-                        <AboutYear>{data.date}</AboutYear>
-                        <b>{data.title}</b> at{" "}
+        <Section title="Work experience">
+            {experiencesData.map(data => (
+                <TimelineEntry
+                    key={`${data.title}-${data.date}`}
+                    period={data.date}
+                >
+                    <p className="font-medium">
+                        {data.title} at{" "}
                         <TextLink href={`https://${data.link}`}>
                             {data.company}
                         </TextLink>
-                        <ParagraphClean>{data.description}</ParagraphClean>
-                    </AboutSection>
-                ))}
-            </Section>
+                    </p>
+                    {data.description && (
+                        <p className="mt-1 max-w-prose text-muted-foreground">
+                            {data.description}
+                        </p>
+                    )}
+                </TimelineEntry>
+            ))}
+        </Section>
 
-            <Section delay={0.1}>
-                <SectionTitle>Education</SectionTitle>
-                {educationData.map(data => (
-                    <AboutSection key={`${data.school}-${data.degreeType}`}>
-                        <AboutYear>
-                            {data.startDate} - {data.endDate}
-                        </AboutYear>
-                        {data.degreeType} in {data.major}
-                        {data.minor !== "" &&
-                            `. Minor in ${data.minor}`} at{" "}
-                        <TextLink href={`https://${data.schoolLink}`}>
-                            {data.school}
-                        </TextLink>
-                    </AboutSection>
-                ))}
-            </Section>
+        <Section title="Education">
+            {educationData.map(data => (
+                <TimelineEntry
+                    key={`${data.school}-${data.degreeType}`}
+                    period={`${data.startDate} - ${data.endDate}`}
+                >
+                    {data.degreeType} in {data.major}
+                    {data.minor !== "" && `. Minor in ${data.minor}`} at{" "}
+                    <TextLink href={`https://${data.schoolLink}`}>
+                        {data.school}
+                    </TextLink>
+                </TimelineEntry>
+            ))}
+        </Section>
 
-            <Section delay={0.15}>
-                <SectionTitle>Certifications</SectionTitle>
+        <Section title="Certifications">
+            <ul>
                 {certificationData.map(({ link, name }) => (
-                    <AboutSection key={name}>
+                    <li
+                        key={name}
+                        className="border-b border-border py-2.5 first:pt-0 last:border-b-0"
+                    >
                         <TextLink href={`https://${link}`}>{name}</TextLink>
-                    </AboutSection>
+                    </li>
                 ))}
-            </Section>
-        </div>
+            </ul>
+        </Section>
     </Layout>
 );
 

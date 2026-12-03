@@ -38,13 +38,9 @@ const ThemeToggleButton = () => {
             >
                 <Button
                     aria-label="Toggle theme"
+                    aria-pressed={isDark}
                     variant="outline"
                     size="icon-lg"
-                    className={
-                        isDark
-                            ? "border-yellow-400/70 text-yellow-300"
-                            : "border-blue-700/60 text-blue-800"
-                    }
                     onClick={() => setTheme(isDark ? "light" : "dark")}
                 >
                     {isDark ? <IoSunny /> : <IoMoon />}

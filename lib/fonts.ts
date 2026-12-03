@@ -1,39 +1,19 @@
-import {
-    Babylonica,
-    Fraunces,
-    JetBrains_Mono,
-    Newsreader
-} from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
-const fraunces = Fraunces({
+const plexSans = IBM_Plex_Sans({
     subsets: ["latin"],
-    style: ["normal", "italic"],
-    axes: ["SOFT", "WONK", "opsz"],
+    axes: ["wdth"],
     display: "swap"
 });
 
-const newsreader = Newsreader({
+const plexMono = IBM_Plex_Mono({
     subsets: ["latin"],
-    style: ["normal", "italic"],
-    axes: ["opsz"],
-    display: "swap"
-});
-
-const jetbrainsMono = JetBrains_Mono({
-    subsets: ["latin"],
-    display: "swap"
-});
-
-const babylonica = Babylonica({
-    subsets: ["latin"],
-    weight: "400",
+    weight: ["400", "500"],
     display: "swap"
 });
 
 /* Set on :root rather than a wrapper class so portalled UI (menus) inherits them. */
 export const fontVariablesCss = `:root {
-    --font-fraunces: ${fraunces.style.fontFamily};
-    --font-newsreader: ${newsreader.style.fontFamily};
-    --font-jetbrains-mono: ${jetbrainsMono.style.fontFamily};
-    --font-babylonica: ${babylonica.style.fontFamily};
+    --font-plex-sans: ${plexSans.style.fontFamily};
+    --font-plex-mono: ${plexMono.style.fontFamily};
 }`;

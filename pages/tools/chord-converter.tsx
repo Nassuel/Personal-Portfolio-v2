@@ -1,8 +1,6 @@
-import PageHeader from "@/components/editorial/page-header";
+import { PageTitle } from "@/components/headings";
 import Layout from "@/components/layouts/article";
-import Section from "@/components/section";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import {
     useChordConverter,
@@ -18,24 +16,30 @@ const COPY_LABEL: Record<CopyState, string> = {
 
 const COPY_TONE: Record<CopyState, string> = {
     idle: "",
-    copied: "border-glow text-glow disabled:opacity-100",
+    copied: "border-signal text-signal disabled:opacity-100",
     error: "border-destructive text-destructive disabled:opacity-100"
 };
 
 const FORMAT_EXAMPLES = [
     {
-        caption: "Input — chord line above lyric line",
+        caption: "Input: chord line above lyric line",
         sample: "G       Em        C         D\nAmazing grace how sweet the sound"
     },
     {
-        caption: "Output — Planning Center format",
+        caption: "Output: Planning Center format",
         sample: "[G]Amazing [Em]grace how [C]sweet the [D]sound"
     }
 ];
 
-const panelLabelClassName =
-    "font-mono text-[0.7rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase";
-const hintClassName = "mt-1 text-xs text-muted-foreground";
+const panelLabelClassName = "text-sm font-medium";
+const hintClassName = "mt-1 text-sm text-muted-foreground";
+
+/* Spec: the output's line count and its chord count, one chord per "[". */
+const outputReadout = (output: string) => {
+    const lines = output === "" ? 0 : output.split("\n").length;
+    const chords = output.split("[").length - 1;
+    return `${lines} ${lines === 1 ? "line" : "lines"}, ${chords} ${chords === 1 ? "chord" : "chords"}`;
+};
 
 const ChordConverter = () => {
     const {
@@ -50,29 +54,23 @@ const ChordConverter = () => {
 
     return (
         <Layout title="Chord Converter">
-            <div className="py-10">
-                <PageHeader
-                    numeral="IV"
-                    label="Tools"
-                    title="Chord Converter"
-                />
-                <p className="-mt-4 mb-6 text-sm text-muted-foreground">
-                    Paste chord+lyric notation — output is formatted for
+            <div>
+                <PageTitle className="mb-2">Chord converter</PageTitle>
+                <p className="mb-8 text-muted-foreground">
+                    Paste chord and lyric notation. The output is formatted for
                     Planning Center&apos;s chord parser.
                 </p>
 
-                <Separator className="mb-6 bg-rule/25" />
-
-                <Section delay={0.1}>
+                <div className="space-y-8">
                     <section
                         aria-labelledby="format-guide"
-                        className="rounded-[2px] border border-rule/25 bg-card/60 p-4 text-sm"
+                        className="border border-border bg-card p-4 text-sm"
                     >
                         <h2
                             id="format-guide"
                             className={cn(panelLabelClassName, "mb-3")}
                         >
-                            Format Guide
+                            Format guide
                         </h2>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             {FORMAT_EXAMPLES.map(({ caption, sample }) => (
@@ -80,16 +78,14 @@ const ChordConverter = () => {
                                     <figcaption className="mb-1 font-semibold">
                                         {caption}
                                     </figcaption>
-                                    <pre className="overflow-x-auto rounded-[2px] bg-muted p-2 font-mono text-xs whitespace-pre">
+                                    <pre className="data overflow-x-auto bg-muted p-2 text-xs whitespace-pre">
                                         {sample}
                                     </pre>
                                 </figure>
                             ))}
                         </div>
                     </section>
-                </Section>
 
-                <Section delay={0.2}>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div>
                             <div className="mb-2 flex items-center justify-between">
@@ -127,11 +123,11 @@ const ChordConverter = () => {
                                 spellCheck={false}
                                 autoCorrect="off"
                                 autoCapitalize="off"
-                                className="resize-y rounded-[2px] border-rule/30 bg-card/50 font-mono text-sm field-sizing-fixed md:text-sm"
+                                className="data resize-y rounded-none border-border bg-card text-sm field-sizing-fixed md:text-sm"
                             />
                             <p className={hintClassName}>
-                                Chord line above · Lyric line below · Blank
-                                lines preserved
+                                Chord line above, lyric line below. Blank lines
+                                are kept.
                             </p>
                         </div>
 
@@ -141,7 +137,7 @@ const ChordConverter = () => {
                                     id="chord-output"
                                     className={panelLabelClassName}
                                 >
-                                    Output — Planning Center
+                                    Output
                                 </h2>
                                 <Button
                                     size="xs"
@@ -159,21 +155,31 @@ const ChordConverter = () => {
                             <div
                                 role="region"
                                 aria-labelledby="chord-output"
-                                className="min-h-[460px] overflow-y-auto rounded-[2px] border border-rule/30 bg-card/50 p-3 font-mono text-sm leading-loose break-words whitespace-pre-wrap"
+                                className="data min-h-[460px] overflow-y-auto border border-border bg-card p-3 text-sm leading-loose break-words whitespace-pre-wrap"
                             >
                                 {output || (
-                                    <span className="text-subtle italic">
+                                    <span className="text-muted-foreground">
                                         Output will appear here as you type…
                                     </span>
                                 )}
                             </div>
-                            <p className={hintClassName}>
-                                Paste directly into Planning Center&apos;s chord
-                                parser
+                            <p
+                                className={cn(
+                                    hintClassName,
+                                    "flex justify-between gap-4"
+                                )}
+                            >
+                                <span>
+                                    Paste directly into Planning Center&apos;s
+                                    chord parser
+                                </span>
+                                <span className="data whitespace-nowrap">
+                                    {outputReadout(output)}
+                                </span>
                             </p>
                         </div>
                     </div>
-                </Section>
+                </div>
             </div>
         </Layout>
     );

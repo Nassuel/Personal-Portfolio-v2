@@ -11,7 +11,7 @@ import NavLink from "@/components/nav/nav-link";
 import Navbar from "@/components/navbar";
 import ThemeProvider from "@/components/theme-provider";
 import ThemeToggleButton from "@/components/theme-toggle-button";
-import { barNavItems, navItems } from "@/lib/navigation";
+import { navItems } from "@/lib/navigation";
 
 describe("Logo", () => {
     it("links home with a spoken name", () => {
@@ -35,7 +35,7 @@ describe("Footer", () => {
 });
 
 describe("NavLink", () => {
-    const about = barNavItems[0];
+    const about = navItems[0];
 
     it("marks the current page and underlines it", () => {
         const { container } = render(<NavLink item={about} active />);
@@ -64,7 +64,10 @@ describe("MobileMenu", () => {
         const items = await screen.findAllByRole("menuitem");
         expect(
             items.map(item => [item.textContent, item.getAttribute("href")])
-        ).toEqual(navItems.map(item => [item.menuLabel, item.href]));
+        ).toEqual([
+            ["Home", "/"],
+            ...navItems.map(item => [item.label, item.href])
+        ]);
     });
 });
 
@@ -84,6 +87,14 @@ describe("Navbar", () => {
         expect(
             screen.getByRole("button", { name: "Toggle theme" })
         ).toBeInTheDocument();
+    });
+
+    it("keeps a tool's own page under its section", () => {
+        render(<Navbar path="/tools/chord-converter" />);
+        expect(screen.getByRole("link", { name: /Tools/ })).toHaveAttribute(
+            "aria-current",
+            "page"
+        );
     });
 });
 
@@ -109,7 +120,7 @@ describe("ThemeToggleButton", () => {
         await waitFor(() =>
             expect(
                 screen.getByRole("button", { name: "Toggle theme" })
-            ).toHaveClass("text-blue-800")
+            ).toHaveAttribute("aria-pressed", "false")
         );
         await userEvent.click(
             screen.getByRole("button", { name: "Toggle theme" })
@@ -122,10 +133,10 @@ describe("ArticleLayout", () => {
     it("titles the page when given a title", () => {
         render(<ArticleLayout title="About">body</ArticleLayout>);
         // React 19 hoists <title> and <meta> into document.head.
-        expect(document.title).toBe("About - NNVC");
+        expect(document.title).toBe("About - Nassuel Valera Cuevas");
         expect(
             document.head.querySelector('meta[property="og:title"]')
-        ).toHaveAttribute("content", "About - NNVC");
+        ).toHaveAttribute("content", "About - Nassuel Valera Cuevas");
         expect(screen.getByRole("article")).toHaveTextContent("body");
     });
 
@@ -140,10 +151,10 @@ describe("MainLayout", () => {
         render(
             <MainLayout router={{ asPath: "/about" }}>page body</MainLayout>
         );
-        expect(document.title).toBe("NNVC - Home");
+        expect(document.title).toBe("Nassuel Valera Cuevas");
         expect(
             document.head.querySelector('meta[property="og:title"]')
-        ).toHaveAttribute("content", "NNVC");
+        ).toHaveAttribute("content", "Nassuel Valera Cuevas");
         expect(screen.getByRole("navigation")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: /About/ })).toHaveAttribute(
             "aria-current",

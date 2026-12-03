@@ -1,4 +1,4 @@
-import RichText from "@/components/editorial/rich-text";
+import RichText from "@/components/rich-text";
 import { TimelineEntry } from "@/components/timeline";
 import type { TimelineEntry as TimelineEntryData } from "@/lib/home/timeline";
 

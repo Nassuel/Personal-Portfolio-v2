@@ -99,7 +99,7 @@ const ModelViewer = ({
             {status === "loading" && (
                 <span
                     role="status"
-                    className="marginalia absolute right-3 bottom-3 animate-pulse"
+                    className="data absolute right-3 bottom-3 animate-pulse text-sm text-muted-foreground"
                 >
                     Loading 3D model…
                 </span>

@@ -24,9 +24,9 @@ This is a **Next.js portfolio site using the Pages Router** (not App Router). Al
 ### Routing & Pages
 
 Pages live in `pages/` and map directly to routes:
-- `_app.tsx`: global stack. `ThemeProvider` → font CSS variables (`<style jsx global>`) → Main Layout → Framer `AnimatePresence` → Page, plus Vercel Analytics. Imports `styles/globals.css`.
+- `_app.tsx`: global stack. `ThemeProvider` → font CSS variables (`<style jsx global>`) → Main Layout → Page, plus Vercel Analytics. Imports `styles/globals.css`.
 - `_document.tsx`: HTML document shell
-- `index.tsx`: home almanac (hero, 3D car figure, bio, volunteering, links)
+- `index.tsx`: home (name, 3D car with model readouts, work, volunteering, tools, contact)
 - `about.tsx`: experience, education, certifications
 - `freelancing.tsx`: client work
 - `personal-projects.tsx`: academic and personal work
@@ -37,23 +37,23 @@ Never put tests or other non-page modules in `pages/`; every file there becomes 
 ### Layout System
 
 - `components/layouts/main.tsx`: wraps every page; NavBar, Footer, and default `<Head>` metadata
-- `components/layouts/article.tsx`: page transition wrapper; sets `<title>` when given a `title`
-- `components/editorial/*`: the almanac vocabulary (section marks, titles, page headers, ornaments, tags)
+- `components/layouts/article.tsx`: page wrapper; sets `<title>` when given a `title`
+- `components/headings.tsx`, `components/section.tsx`, `components/timeline.tsx`: the spec-sheet vocabulary (titles, a titled section with data beside it, dated rows)
 
 ### Content
 
 - `lib/data.ts`: experiences, education, certifications, about blurb, socials
 - `lib/home/*`: home timeline entries and social links
-- `lib/projects/data.ts`: project cards; `lib/projects/catalog.ts` groups them and decides which links are safe
+- `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe
+- `lib/home/model-spec.ts`: the car model's measurements, checked against the `.glb` by a test
 - `lib/tools/data.ts`: tools listed on `/tools`
 - `lib/navigation.ts`: nav bar and mobile menu entries
 
 ### Theming
 
 Tailwind CSS v4 with shadcn/ui (base-nova style on Base UI). Tokens live in `styles/globals.css`:
-- Light mode: bisque (`#ffe4c4`) paper, dark-brown ink, burnt-sienna accent (`#8f4a1f`)
-- Dark mode: espresso (`#1f1209`) paper, cream ink, lime accent (`#32cd32`), scanlines
-- Fonts (via `next/font`, set as CSS variables in `lib/fonts.ts`): Fraunces headings, Newsreader body, JetBrains Mono labels, Babylonica script
+- Instrument-panel look: neutral paper and ink, one amber accent (`--signal`: `#8a5200` light, `#ffb000` dark)
+- Fonts (via `next/font`, set as CSS variables in `lib/fonts.ts`): IBM Plex Sans for headings and text, IBM Plex Mono only for data (the `data` utility)
 - Dark/light toggling via `next-themes` with the `class` attribute; dark is the default
 - shadcn components live in `components/ui/`; add more with the shadcn CLI. Base UI uses a `render` prop instead of `asChild`.
 
@@ -84,6 +84,6 @@ Vitest + jsdom + Testing Library. Tests live in `tests/`, mirroring the source t
 ### Key Conventions
 
 - **Path alias:** `@/*` maps to the repo root
-- **Page transitions:** Framer Motion `AnimatePresence` with `mode="wait"`; scroll resets to top on navigation via manual scroll restoration in `_app.tsx`
-- **Links:** `components/text-link.tsx` for inline links and `components/link-card.tsx` for whole-card links. Both keep internal routes in the app and open external sites in a new tab with `rel="noopener noreferrer"`.
-- **Icons:** `react-icons` (IoLogo* for social, Md* for email) and `lucide-react` inside shadcn components
+- **Page transitions:** none; Next scrolls to the top on navigation
+- **Links:** `components/text-link.tsx` keeps internal routes in the app and opens external sites in a new tab with `rel="noopener noreferrer"`.
+- **Icons:** `react-icons` for the theme toggle and menu, `lucide-react` inside shadcn components

@@ -165,10 +165,7 @@ export const certificationData: readonly Certification[] = [
 ];
 
 export const aboutMe: AboutMe = {
-    paragraph1: `With a deep passion for programming, I thrive on the challenge of building complex web applications.
-    My experience as a full-stack developer encompasses both front-end and back-end development, allowing me to craft
-    seamless user experiences from the ground up. I particularly relish the intricate details of the back-end,
-    meticulously constructing the underlying architecture that powers a web application.`
+    paragraph1: `I build web applications as a full-stack developer, on both the front end and the back end. The back end is the part I enjoy most: designing the architecture underneath the app.`
 };
 
 export const socials: Socials = {

@@ -7,32 +7,24 @@ interface SocialListProps {
 const newTabProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const SocialList = ({ links }: SocialListProps) => (
-    <ul className="flex flex-col gap-1.5">
-        {links.map(({ label, hint, href, icon: Icon, opensNewTab }) => (
-            <li key={href}>
+    <ul>
+        {links.map(({ network, label, href, opensNewTab }) => (
+            <li
+                key={href}
+                className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-border py-2.5 first:pt-0 last:border-b-0 md:grid-cols-[8rem_1fr]"
+            >
+                <span className="text-sm text-muted-foreground">{network}</span>
                 <a
                     href={href}
                     {...(opensNewTab ? newTabProps : {})}
                     aria-label={
                         opensNewTab
-                            ? `${label} (opens in a new tab)`
+                            ? `${network}, ${label} (opens in a new tab)`
                             : undefined
                     }
-                    className="flex w-full items-center justify-between gap-3 rounded-[2px] border border-transparent px-3 py-2.5 font-mono text-[0.92rem] text-foreground transition duration-200 hover:translate-x-[3px] hover:border-glow hover:bg-card focus-visible:border-glow focus-visible:bg-card focus-visible:outline-none"
+                    className="w-fit text-signal underline underline-offset-4 hover:decoration-2"
                 >
-                    <span className="flex items-center gap-3">
-                        <Icon
-                            aria-hidden
-                            className="text-[1.05rem] text-glow"
-                        />
-                        {label}
-                    </span>
-                    <span
-                        aria-hidden
-                        className="hidden text-[0.7rem] tracking-[0.1em] text-muted-foreground uppercase sm:inline"
-                    >
-                        {hint} ↗
-                    </span>
+                    {label}
                 </a>
             </li>
         ))}

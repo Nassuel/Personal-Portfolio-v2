@@ -1,20 +1,16 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { SectionTitle } from "@/components/headings";
 
 interface SectionProps {
+    title: string;
     children: ReactNode;
-    delay?: number;
 }
 
-const Section = ({ children, delay = 0 }: SectionProps) => (
-    <motion.div
-        initial={{ y: 18, opacity: 0, filter: "blur(6px)" }}
-        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-        transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-10"
-    >
-        {children}
-    </motion.div>
+const Section = ({ title, children }: SectionProps) => (
+    <section className="grid gap-x-8 gap-y-3 border-t border-border py-6 md:grid-cols-[11rem_1fr]">
+        <SectionTitle>{title}</SectionTitle>
+        <div>{children}</div>
+    </section>
 );
 
 export default Section;

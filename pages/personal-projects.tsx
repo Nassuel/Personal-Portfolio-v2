@@ -1,21 +1,15 @@
-import PageHeader from "@/components/editorial/page-header";
+import { PageTitle } from "@/components/headings";
 import Layout from "@/components/layouts/article";
-import ProjectGallery from "@/components/projects/project-gallery";
+import ProjectList from "@/components/projects/project-list";
 import { projects } from "@/lib/projects/data";
 
 const PersonalProjects = () => (
-    <Layout title="Personal Projects">
-        <div className="py-10">
-            <PageHeader
-                numeral="III"
-                label="Studies & side work"
-                title="Personal Projects"
-            />
-            <ProjectGallery
-                projects={projects}
-                categories={["academic", "personal"]}
-            />
-        </div>
+    <Layout title="Personal projects">
+        <PageTitle>Personal projects</PageTitle>
+        <ProjectList
+            projects={projects}
+            categories={["academic", "personal"]}
+        />
     </Layout>
 );
 
