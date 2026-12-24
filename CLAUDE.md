@@ -76,6 +76,14 @@ npm run optimize-model -- original.glb public/koenigsegg-one.glb --ratio 0.12 \
 
 After changing the model, regenerate `public/images/home/koenigsegg-poster.png` from a real render at the rest pose so the poster and live view line up. The model is CC BY 4.0; keep the attribution in the figure caption.
 
+### Background Video
+
+Every page except the home page and the One:1 render page plays a silent loop of the car behind the content.
+- `lib/backdrop.ts`: decides which routes have it. The footer credits the model on the same routes.
+- `components/car/car-backdrop.tsx`: the video, the scrim over it and the pause button. It waits for a click when the visitor prefers reduced motion or saves data (`lib/motion.ts`).
+- `--scrim-thin`, `--scrim-thick` and `--backdrop-brightness` in `styles/globals.css` set how much shows through. A test holds text to 4.5:1 contrast at the thin end.
+- Encode a replacement with its highlights capped at 72% of white (`curves=all='0/0 0.5/0.5 1/0.72'` in ffmpeg); the contrast test relies on it. Keep the `.webm`, the `.mp4` and the poster in step.
+
 ### Testing
 
 Vitest + jsdom + Testing Library. Tests live in `tests/`, mirroring the source tree. `npm run coverage` enforces 100% statements, branches, functions and lines over `components/`, `lib/` and `pages/`.

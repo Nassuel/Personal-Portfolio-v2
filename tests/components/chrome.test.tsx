@@ -31,6 +31,18 @@ describe("Footer", () => {
         expect(
             screen.getByRole("link", { name: "Takuya Matsuyama" })
         ).toHaveAttribute("href", "https://www.craftz.dog");
+        expect(screen.queryByRole("link", { name: "zjafar889" })).toBeNull();
+    });
+
+    it("credits the car model where the car plays behind the page", () => {
+        render(<Footer creditsCar />);
+        expect(
+            screen.getByRole("link", { name: "zjafar889" })
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole("link", { name: "CC BY 4.0" })
+        ).toBeInTheDocument();
+        expect(screen.getByText(/repainted and relit/)).toBeInTheDocument();
     });
 });
 
@@ -149,7 +161,9 @@ describe("ArticleLayout", () => {
 describe("MainLayout", () => {
     it("frames the page with the nav bar, default metadata and footer", () => {
         render(
-            <MainLayout router={{ asPath: "/about" }}>page body</MainLayout>
+            <MainLayout router={{ asPath: "/about", pathname: "/about" }}>
+                page body
+            </MainLayout>
         );
         expect(document.title).toBe("Nassuel Valera Cuevas");
         expect(
@@ -162,5 +176,24 @@ describe("MainLayout", () => {
         );
         expect(screen.getByRole("main")).toHaveTextContent("page body");
         expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    });
+
+    it("plays the car behind the page and credits it, except on the home page", () => {
+        const { rerender } = render(
+            <MainLayout router={{ asPath: "/about", pathname: "/about" }}>
+                body
+            </MainLayout>
+        );
+        expect(screen.getByTestId("car-backdrop")).toBeInTheDocument();
+        expect(screen.getByRole("contentinfo")).toHaveTextContent("zjafar889");
+        rerender(
+            <MainLayout router={{ asPath: "/?from=x", pathname: "/" }}>
+                body
+            </MainLayout>
+        );
+        expect(screen.queryByTestId("car-backdrop")).toBeNull();
+        expect(screen.getByRole("contentinfo")).not.toHaveTextContent(
+            "zjafar889"
+        );
     });
 });
