@@ -26,10 +26,11 @@ This is a **Next.js portfolio site using the Pages Router** (not App Router). Al
 Pages live in `pages/` and map directly to routes:
 - `_app.tsx`: global stack. `ThemeProvider` → font CSS variables (`<style jsx global>`) → Main Layout → Page, plus Vercel Analytics. Imports `styles/globals.css`.
 - `_document.tsx`: HTML document shell
-- `index.tsx`: home (name, 3D car with model readouts, work, volunteering, tools, contact)
+- `index.tsx`: home (name, 3D car, work, volunteering, tools, contact)
 - `about.tsx`: experience, education, certifications
 - `freelancing.tsx`: client work
 - `personal-projects.tsx`: academic and personal work
+- `personal-projects/one1-render.tsx`: the One:1 studio render, beside the live model
 - `tools/index.tsx`, `tools/chord-converter.tsx`: small utilities
 
 Never put tests or other non-page modules in `pages/`; every file there becomes a route.
@@ -43,9 +44,9 @@ Never put tests or other non-page modules in `pages/`; every file there becomes 
 ### Content
 
 - `lib/data.ts`: experiences, education, certifications, about blurb, socials
-- `lib/home/*`: home timeline entries and social links
-- `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe
-- `lib/home/model-spec.ts`: the car model's measurements, checked against the `.glb` by a test
+- `lib/home/*`: home roles, timeline entries and social links
+- `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe (`page` for a page on this site, `url` for an external one)
+- `lib/home/model-spec.ts`: the car model's triangle count and paint, for the render page; the count is checked against the `.glb` by a test
 - `lib/tools/data.ts`: tools listed on `/tools`
 - `lib/navigation.ts`: nav bar and mobile menu entries
 
@@ -59,7 +60,8 @@ Tailwind CSS v4 with shadcn/ui (base-nova style on Base UI). Tokens live in `sty
 
 ### 3D Model Viewer
 
-The home page shows the Koenigsegg One:1 (`public/koenigsegg-one.glb`) in `components/home/car-figure.tsx`:
+The home page shows the Koenigsegg One:1 (`public/koenigsegg-one.glb`) in `components/home/car-figure.tsx`, and the studio render page shows it again:
+- `components/car/`: the viewer set up for this model, and its CC BY credit. Use both wherever the car appears.
 - `components/model-viewer.tsx`: React shell. Shows a poster image until the model loads; keeps the poster when WebGL is missing or loading fails.
 - `lib/model-viewer/stage.ts`: `ModelStage` owns the scene, turntable orbit controls, render loop and cleanup.
 - `lib/model-viewer/framing.ts`: fits the camera so the model never clips at any orbit angle.
@@ -73,6 +75,14 @@ npm run optimize-model -- original.glb public/koenigsegg-one.glb --ratio 0.12 \
 ```
 
 After changing the model, regenerate `public/images/home/koenigsegg-poster.png` from a real render at the rest pose so the poster and live view line up. The model is CC BY 4.0; keep the attribution in the figure caption.
+
+### Background Video
+
+Every page except the home page and the One:1 render page plays a silent loop of the car behind the content.
+- `lib/backdrop.ts`: decides which routes have it. The footer credits the model on the same routes.
+- `components/car/car-backdrop.tsx`: the video, the scrim over it and the pause button. It waits for a click when the visitor prefers reduced motion or saves data (`lib/motion.ts`).
+- `--scrim-thin`, `--scrim-thick` and `--backdrop-brightness` in `styles/globals.css` set how much shows through. A test holds text to 4.5:1 contrast at the thin end.
+- Encode a replacement with its highlights capped at 72% of white (`curves=all='0/0 0.5/0.5 1/0.72'` in ffmpeg); the contrast test relies on it. Keep the `.webm`, the `.mp4` and the poster in step.
 
 ### Testing
 

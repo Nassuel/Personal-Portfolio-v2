@@ -50,6 +50,15 @@ export const projects: readonly Project[] = [
         stack: ["Next.js", "Tailwind CSS", "shadcn/ui", "Vercel"]
     },
     {
+        slug: "one1-render",
+        title: "Koenigsegg One:1 studio render",
+        summary:
+            "A studio render of the car on the home page, made with Blender Cycles and driven by Python scripts.",
+        category: "personal",
+        stack: ["Python", "Blender Cycles (bpy)", "NumPy", "OpenCV"],
+        page: "/personal-projects/one1-render"
+    },
+    {
         slug: "gian-construction",
         title: "Gian Construction LLC",
         summary:

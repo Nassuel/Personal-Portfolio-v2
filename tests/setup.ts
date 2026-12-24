@@ -21,6 +21,25 @@ vi.mock("next/head", () => ({
         createElement(Fragment, null, children)
 }));
 
+/* jsdom has no media playback; stand in for the parts that report state. */
+Object.defineProperties(HTMLMediaElement.prototype, {
+    play: {
+        configurable: true,
+        writable: true,
+        value(this: HTMLMediaElement) {
+            this.dispatchEvent(new Event("play"));
+            return Promise.resolve();
+        }
+    },
+    pause: {
+        configurable: true,
+        writable: true,
+        value(this: HTMLMediaElement) {
+            this.dispatchEvent(new Event("pause"));
+        }
+    }
+});
+
 /* jsdom has no matchMedia; tests that care about a query override this. */
 Object.defineProperty(window, "matchMedia", {
     configurable: true,

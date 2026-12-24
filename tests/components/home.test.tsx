@@ -22,6 +22,14 @@ describe("CarFigure", () => {
         expect(viewer).toHaveAttribute("data-src", "/koenigsegg-one.glb");
     });
 
+    it("shows no model measurements", () => {
+        render(<CarFigure />);
+        expect(screen.queryByRole("term")).toBeNull();
+        expect(
+            screen.queryByText(/triangles|vertices|meshes|materials/i)
+        ).toBeNull();
+    });
+
     it("credits the model's author under its licence", () => {
         render(<CarFigure />);
         expect(
@@ -35,28 +43,6 @@ describe("CarFigure", () => {
             "href",
             "https://creativecommons.org/licenses/by/4.0/"
         );
-    });
-});
-
-describe("CarFigure readouts", () => {
-    it("lists the model's measurements", () => {
-        render(<CarFigure />);
-        const readouts = Object.fromEntries(
-            screen
-                .getAllByRole("term")
-                .map(term => [
-                    term.textContent,
-                    term.nextElementSibling?.textContent
-                ])
-        );
-        expect(readouts).toEqual({
-            Triangles: "495,484",
-            Vertices: "605,783",
-            Meshes: "54",
-            Materials: "19",
-            "File size": "4.4 MB",
-            Paint: "#007BA7"
-        });
     });
 });
 

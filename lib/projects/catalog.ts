@@ -1,4 +1,4 @@
-import { safeExternalHref } from "@/lib/links";
+import { safeExternalHref, safeInternalHref } from "@/lib/links";
 
 export type ProjectCategory = "academic" | "personal" | "freelance";
 
@@ -10,6 +10,8 @@ export interface Project {
     stack: readonly string[];
     /** Absolute URL of the live site. Omit when there is nothing public to link to. */
     url?: string;
+    /** Path of the project's own page on this site. Takes precedence over `url`. */
+    page?: string;
 }
 
 export interface ProjectGroup<P extends Pick<Project, "category">> {
@@ -46,7 +48,15 @@ export function groupProjects<P extends Pick<Project, "category">>(
         .filter(group => group.projects.length > 0);
 }
 
-/** Spec: a project links out only when its url passes `safeExternalHref`. */
-export function projectHref(project: Pick<Project, "url">): string | null {
-    return safeExternalHref(project.url);
+/**
+ * Spec:
+ * - A project links to its own page when `page` passes `safeInternalHref`.
+ * - Otherwise it links out, only when `url` passes `safeExternalHref`.
+ * - Each field is held to its own policy: a path in `url` or an absolute
+ *   address in `page` never links.
+ */
+export function projectHref(
+    project: Pick<Project, "url" | "page">
+): string | null {
+    return safeInternalHref(project.page) ?? safeExternalHref(project.url);
 }

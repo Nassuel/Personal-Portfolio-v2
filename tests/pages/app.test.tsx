@@ -16,7 +16,7 @@ const appProps = (Component: AppProps["Component"], route: string) =>
     ({
         Component,
         pageProps: {},
-        router: { route, asPath: route }
+        router: { route, pathname: route, asPath: route }
     }) as unknown as AppProps;
 
 describe("Website (_app)", () => {

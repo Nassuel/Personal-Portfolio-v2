@@ -1,9 +1,11 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
     categoryHeadings,
     groupProjects,
     projectHref
 } from "@/lib/projects/catalog";
+import { safeExternalHref, safeInternalHref } from "@/lib/links";
 import { projects } from "@/lib/projects/data";
 
 const item = (
@@ -60,12 +62,47 @@ describe("projectHref", () => {
         );
     });
 
-    it("does not link a project without a url", () => {
+    it("does not link a project with neither a page nor a url", () => {
         expect(projectHref({})).toBeNull();
+    });
+
+    it("links a project to its own page", () => {
+        expect(projectHref({ page: "/personal-projects/demo" })).toBe(
+            "/personal-projects/demo"
+        );
+    });
+
+    it("prefers the page over the live site", () => {
+        expect(projectHref({ page: "/demo", url: "https://example.com" })).toBe(
+            "/demo"
+        );
+    });
+
+    it("falls back to the live site when the page is unusable", () => {
+        expect(
+            projectHref({ page: "//evil.example", url: "https://example.com" })
+        ).toBe("https://example.com/");
+    });
+
+    it("does not accept a path as a url", () => {
+        expect(projectHref({ url: "/demo" })).toBeNull();
+    });
+
+    it("does not accept an absolute address as a page", () => {
+        expect(projectHref({ page: "https://example.com" })).toBeNull();
     });
 });
 
 describe("project data", () => {
+    it("only lists project pages that exist and pass the link policy", () => {
+        const pages = projects.flatMap(({ page }) => page ?? []);
+        expect(pages).toContain("/personal-projects/one1-render");
+        for (const page of pages) {
+            expect(safeInternalHref(page)).toBe(page);
+            expect(existsSync(`pages${page}.tsx`)).toBe(true);
+        }
+    });
+
     it("gives every project a unique slug", () => {
         const slugs = projects.map(project => project.slug);
         expect(new Set(slugs).size).toBe(slugs.length);
@@ -74,7 +111,7 @@ describe("project data", () => {
     it("only lists live sites that pass the link policy", () => {
         for (const project of projects) {
             if (project.url !== undefined)
-                expect(projectHref(project)).not.toBeNull();
+                expect(safeExternalHref(project.url)).not.toBeNull();
         }
     });
 });

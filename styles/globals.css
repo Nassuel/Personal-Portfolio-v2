@@ -27,6 +27,7 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --color-signal: var(--signal);
+    --animate-scrim: scrim 9s ease-in-out infinite alternate;
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -60,6 +61,9 @@
     --signal: #8a5200;
     --selection: #8a5200;
     --selection-foreground: #f6f5f1;
+    --backdrop-brightness: 1;
+    --scrim-thin: 0.92;
+    --scrim-thick: 0.96;
     --radius: 0.25rem;
 }
 
@@ -87,6 +91,19 @@
     --signal: #ffb000;
     --selection: #ffb000;
     --selection-foreground: #1a1200;
+    --backdrop-brightness: 0.75;
+    --scrim-thin: 0.76;
+    --scrim-thick: 0.84;
+}
+
+/* The page-coloured layer over the background video. The thin end is as sheer as text contrast allows. */
+@keyframes scrim {
+    from {
+        opacity: var(--scrim-thin);
+    }
+    to {
+        opacity: var(--scrim-thick);
+    }
 }
 
 @layer base {
