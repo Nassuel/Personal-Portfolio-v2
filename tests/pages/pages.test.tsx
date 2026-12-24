@@ -29,6 +29,15 @@ describe("Home", () => {
         expect(await screen.findByTestId("viewer")).toBeInTheDocument();
     });
 
+    it("lists the roles in one line of text directly under the name", () => {
+        render(<Home />);
+        expect(
+            screen.getByRole("heading", { level: 1 }).nextElementSibling
+        ).toHaveTextContent(
+            /^Developer, Musician, Audio Engineer, Photographer, Network Engineer$/
+        );
+    });
+
     it("lists the chord converter alongside the other sections", () => {
         render(<Home />);
         expect(
