@@ -26,7 +26,7 @@ This is a **Next.js portfolio site using the Pages Router** (not App Router). Al
 Pages live in `pages/` and map directly to routes:
 - `_app.tsx`: global stack. `ThemeProvider` → font CSS variables (`<style jsx global>`) → Main Layout → Page, plus Vercel Analytics. Imports `styles/globals.css`.
 - `_document.tsx`: HTML document shell
-- `index.tsx`: home (name, 3D car with model readouts, work, volunteering, tools, contact)
+- `index.tsx`: home (name, 3D car, work, volunteering, tools, contact)
 - `about.tsx`: experience, education, certifications
 - `freelancing.tsx`: client work
 - `personal-projects.tsx`: academic and personal work
@@ -46,7 +46,7 @@ Never put tests or other non-page modules in `pages/`; every file there becomes 
 - `lib/data.ts`: experiences, education, certifications, about blurb, socials
 - `lib/home/*`: home roles, timeline entries and social links
 - `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe (`page` for a page on this site, `url` for an external one)
-- `lib/home/model-spec.ts`: the car model's measurements, checked against the `.glb` by a test
+- `lib/home/model-spec.ts`: the car model's triangle count and paint, for the render page; the count is checked against the `.glb` by a test
 - `lib/tools/data.ts`: tools listed on `/tools`
 - `lib/navigation.ts`: nav bar and mobile menu entries
 

@@ -1,46 +1,11 @@
 import CarCredit from "@/components/car/car-credit";
 import CarViewer from "@/components/car/car-viewer";
-import { modelSpec } from "@/lib/home/model-spec";
-
-const number = new Intl.NumberFormat("en-US");
-
-const readouts = [
-    { label: "Triangles", value: number.format(modelSpec.triangles) },
-    { label: "Vertices", value: number.format(modelSpec.vertices) },
-    { label: "Meshes", value: number.format(modelSpec.meshes) },
-    { label: "Materials", value: number.format(modelSpec.materials) },
-    {
-        label: "File size",
-        value: `${(modelSpec.bytes / 1024 ** 2).toFixed(1)} MB`
-    },
-    { label: "Paint", value: modelSpec.paint, swatch: modelSpec.paint }
-];
 
 const CarFigure = () => (
     <figure className="my-10">
         <div className="relative aspect-[3/2] w-full border border-border bg-card md:aspect-[2/1]">
             <CarViewer />
         </div>
-        <dl className="grid grid-cols-2 border-x border-b border-border sm:grid-cols-3 lg:grid-cols-6">
-            {readouts.map(({ label, value, swatch }) => (
-                <div
-                    key={label}
-                    className="border-t border-border px-3 py-2.5 lg:border-t-0 lg:not-first:border-l"
-                >
-                    <dt className="text-sm text-muted-foreground">{label}</dt>
-                    <dd className="data mt-0.5 flex items-center gap-2 text-[0.95rem]">
-                        {swatch && (
-                            <span
-                                aria-hidden
-                                className="size-3 border border-foreground/30"
-                                style={{ backgroundColor: swatch }}
-                            />
-                        )}
-                        {value}
-                    </dd>
-                </div>
-            ))}
-        </dl>
         <figcaption className="mt-3 max-w-prose text-sm text-muted-foreground">
             Koenigsegg One:1, drag to turn. The model is recoloured to cerulean
             when it is built for the web. Model by <CarCredit />.
