@@ -30,6 +30,7 @@ Pages live in `pages/` and map directly to routes:
 - `about.tsx`: experience, education, certifications
 - `freelancing.tsx`: client work
 - `personal-projects.tsx`: academic and personal work
+- `personal-projects/one1-render.tsx`: the One:1 studio render, beside the live model
 - `tools/index.tsx`, `tools/chord-converter.tsx`: small utilities
 
 Never put tests or other non-page modules in `pages/`; every file there becomes a route.
@@ -59,7 +60,8 @@ Tailwind CSS v4 with shadcn/ui (base-nova style on Base UI). Tokens live in `sty
 
 ### 3D Model Viewer
 
-The home page shows the Koenigsegg One:1 (`public/koenigsegg-one.glb`) in `components/home/car-figure.tsx`:
+The home page shows the Koenigsegg One:1 (`public/koenigsegg-one.glb`) in `components/home/car-figure.tsx`, and the studio render page shows it again:
+- `components/car/`: the viewer set up for this model, and its CC BY credit. Use both wherever the car appears.
 - `components/model-viewer.tsx`: React shell. Shows a poster image until the model loads; keeps the poster when WebGL is missing or loading fails.
 - `lib/model-viewer/stage.ts`: `ModelStage` owns the scene, turntable orbit controls, render loop and cleanup.
 - `lib/model-viewer/framing.ts`: fits the camera so the model never clips at any orbit angle.

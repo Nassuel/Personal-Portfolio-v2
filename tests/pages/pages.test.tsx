@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import NotFound from "@/pages/404";
 import About from "@/pages/about";
@@ -98,6 +98,18 @@ describe("project pages", () => {
             "Personal projects - Nassuel Valera Cuevas"
         );
         expect(headings(2)).toEqual(["Academic work", "Personal"]);
+    });
+
+    it("links the studio render to its own page, under Personal", () => {
+        render(<PersonalProjects />);
+        const personal = screen
+            .getByRole("heading", { level: 2, name: "Personal" })
+            .closest("section")!;
+        expect(
+            within(personal).getByRole("link", {
+                name: "Koenigsegg One:1 studio render"
+            })
+        ).toHaveAttribute("href", "/personal-projects/one1-render");
     });
 });
 

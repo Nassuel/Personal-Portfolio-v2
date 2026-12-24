@@ -1,10 +1,11 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
     categoryHeadings,
     groupProjects,
     projectHref
 } from "@/lib/projects/catalog";
-import { safeExternalHref } from "@/lib/links";
+import { safeExternalHref, safeInternalHref } from "@/lib/links";
 import { projects } from "@/lib/projects/data";
 
 const item = (
@@ -93,6 +94,15 @@ describe("projectHref", () => {
 });
 
 describe("project data", () => {
+    it("only lists project pages that exist and pass the link policy", () => {
+        const pages = projects.flatMap(({ page }) => page ?? []);
+        expect(pages).toContain("/personal-projects/one1-render");
+        for (const page of pages) {
+            expect(safeInternalHref(page)).toBe(page);
+            expect(existsSync(`pages${page}.tsx`)).toBe(true);
+        }
+    });
+
     it("gives every project a unique slug", () => {
         const slugs = projects.map(project => project.slug);
         expect(new Set(slugs).size).toBe(slugs.length);
