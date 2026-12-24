@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { isInternalHref, safeExternalHref } from "@/lib/links";
+import {
+    isInternalHref,
+    safeExternalHref,
+    safeInternalHref
+} from "@/lib/links";
 
 describe("safeExternalHref", () => {
     it.each([
@@ -32,5 +36,27 @@ describe("isInternalHref", () => {
 
     it("treats an absolute url as external", () => {
         expect(isInternalHref("https://example.com/")).toBe(false);
+    });
+});
+
+describe("safeInternalHref", () => {
+    it.each([
+        ["missing", undefined],
+        ["empty", ""],
+        ["relative", "about"],
+        ["absolute", "https://example.com/"],
+        ["javascript:", "javascript:alert(1)"],
+        ["protocol-relative", "//evil.example"],
+        ["backslash protocol-relative", "/\\evil.example"],
+        ["tab-hidden protocol-relative", "/\t/evil.example"],
+        ["unparseable", "/\\"]
+    ])("rejects a %s path", (_case, path) => {
+        expect(safeInternalHref(path)).toBeNull();
+    });
+
+    it("returns a same-site path unchanged", () => {
+        expect(safeInternalHref("/personal-projects/demo")).toBe(
+            "/personal-projects/demo"
+        );
     });
 });

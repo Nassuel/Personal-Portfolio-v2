@@ -43,8 +43,8 @@ Never put tests or other non-page modules in `pages/`; every file there becomes 
 ### Content
 
 - `lib/data.ts`: experiences, education, certifications, about blurb, socials
-- `lib/home/*`: home timeline entries and social links
-- `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe
+- `lib/home/*`: home roles, timeline entries and social links
+- `lib/projects/data.ts`: projects; `lib/projects/catalog.ts` groups them and decides which links are safe (`page` for a page on this site, `url` for an external one)
 - `lib/home/model-spec.ts`: the car model's measurements, checked against the `.glb` by a test
 - `lib/tools/data.ts`: tools listed on `/tools`
 - `lib/navigation.ts`: nav bar and mobile menu entries

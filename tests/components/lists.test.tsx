@@ -44,6 +44,18 @@ describe("ProjectList", () => {
         expect(link).toHaveAttribute("target", "_blank");
     });
 
+    it("links a project with its own page in the same tab", () => {
+        render(
+            <ProjectList
+                projects={[project({ page: "/personal-projects/demo" })]}
+                categories={["academic"]}
+            />
+        );
+        const link = screen.getByRole("link", { name: "Demo" });
+        expect(link).toHaveAttribute("href", "/personal-projects/demo");
+        expect(link).not.toHaveAttribute("target");
+    });
+
     it("shows a project without a public site as plain text", () => {
         render(
             <ProjectList projects={[project()]} categories={["academic"]} />
