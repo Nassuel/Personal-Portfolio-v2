@@ -1,27 +1,6 @@
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import TextLink from "@/components/text-link";
+import CarCredit from "@/components/car/car-credit";
+import CarViewer from "@/components/car/car-viewer";
 import { modelSpec } from "@/lib/home/model-spec";
-import poster from "@/public/images/home/koenigsegg-poster.png";
-
-const alt =
-    "A cerulean Koenigsegg One:1 hypercar, seen from the front three-quarter angle";
-
-/* three.js only loads in the browser and only on this page. */
-const ModelViewer = dynamic(() => import("@/components/model-viewer"), {
-    ssr: false,
-    loading: () => (
-        <Image
-            src={poster}
-            alt={alt}
-            placeholder="blur"
-            fill
-            priority
-            sizes="(min-width: 1024px) 960px, 100vw"
-            className="object-contain"
-        />
-    )
-});
 
 const number = new Intl.NumberFormat("en-US");
 
@@ -40,7 +19,7 @@ const readouts = [
 const CarFigure = () => (
     <figure className="my-10">
         <div className="relative aspect-[3/2] w-full border border-border bg-card md:aspect-[2/1]">
-            <ModelViewer src="/koenigsegg-one.glb" poster={poster} alt={alt} />
+            <CarViewer />
         </div>
         <dl className="grid grid-cols-2 border-x border-b border-border sm:grid-cols-3 lg:grid-cols-6">
             {readouts.map(({ label, value, swatch }) => (
@@ -64,15 +43,7 @@ const CarFigure = () => (
         </dl>
         <figcaption className="mt-3 max-w-prose text-sm text-muted-foreground">
             Koenigsegg One:1, drag to turn. The model is recoloured to cerulean
-            when it is built for the web. Model by{" "}
-            <TextLink href="https://sketchfab.com/3d-models/koenigsegg-one1-9ed5d043a4194fb9a24cbaa27282d78f">
-                zjafar889
-            </TextLink>
-            ,{" "}
-            <TextLink href="https://creativecommons.org/licenses/by/4.0/">
-                CC BY 4.0
-            </TextLink>
-            .
+            when it is built for the web. Model by <CarCredit />.
         </figcaption>
     </figure>
 );
